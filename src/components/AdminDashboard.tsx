@@ -1,5 +1,13 @@
-import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { useEffect, useMemo, useState } from 'react';
 import { formatBDT } from '../data/watches';
+import { auth, googleProvider } from '../lib/firebase';
+import {
+  deleteAdminOrderInFirestore,
+  normalizeBdPhone,
+  subscribeAdminOrders,
+  updateAdminOrderInFirestore,
+} from '../lib/ordersService';
 import {
   ORDER_STATUS_META,
   OrderRecord,
@@ -11,8 +19,6 @@ import { WhatsAppIcon } from './WhatsAppButton';
 interface AdminDashboardProps {
   onExit: () => void;
 }
-
-type AuthMode = 'loading' | 'unclaimed' | 'env' | 'claimed';
 
 const ALL_STATUSES: OrderStatus[] = [
   'pending',
@@ -43,26 +49,17 @@ function formatDateBn(iso: string): string {
 }
 
 export function AdminDashboard({ onExit }: AdminDashboardProps) {
-  // Bearer session token stays strictly in React memory (never localStorage/sessionStorage).
-  const [token, setToken] = useState<string | null>(null);
-  const [loggedInAdminId, setLoggedInAdminId] = useState<string>('');
-  const [authMode, setAuthMode] = useState<AuthMode>('loading');
-
-  // Login / first-run claim form state
-  const [adminIdInput, setAdminIdInput] = useState('');
-  const [passwordInput, setPasswordInput] = useState('');
-  const [confirmPasswordInput, setConfirmPasswordInput] = useState('');
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
   const [authError, setAuthError] = useState('');
-  const [authSubmitting, setAuthSubmitting] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
 
-  // Orders workspace state
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(false);
   const [ordersError, setOrdersError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all');
 
-  // Per-row draft edits
   const [draftEdits, setDraftEdits] = useState<
     Record<string, { status: OrderStatus; courierNote: string }>
   >({});
@@ -71,204 +68,104 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
-    let active = true;
-    fetch('/api/admin/auth-status')
-      .then((res) => res.json())
-      .then((data) => {
-        if (!active) return;
-        if (data.mode === 'env' || data.mode === 'claimed' || data.mode === 'unclaimed') {
-          setAuthMode(data.mode);
-        } else {
-          setAuthMode('claimed');
-        }
-      })
-      .catch(() => {
-        if (active) setAuthMode('claimed');
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const fetchOrders = useCallback(async (authToken: string) => {
-    setLoadingOrders(true);
-    setOrdersError('');
-    try {
-      const res = await fetch('/api/admin/orders', {
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
-      const data = await res.json();
-      if (res.status === 401) {
-        setToken(null);
-        setAuthError(data.error || 'সেশনের মেয়াদ শেষ হয়েছে। আবার লগইন করুন।');
-        return;
-      }
-      if (!res.ok) {
-        setOrdersError(data.error || 'অর্ডার তালিকা লোড করা যায়নি।');
-        return;
-      }
-      const list = (data.orders || []) as OrderRecord[];
-      setOrders(list);
-      const nextDrafts: Record<string, { status: OrderStatus; courierNote: string }> = {};
-      for (const order of list) {
-        nextDrafts[order.orderId] = {
-          status: order.status,
-          courierNote: order.courierNote || '',
-        };
-      }
-      setDraftEdits(nextDrafts);
-    } catch {
-      setOrdersError('সার্ভারের সাথে সংযোগ বিচ্ছিন্ন হয়েছে।');
-    } finally {
-      setLoadingOrders(false);
-    }
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setAuthReady(true);
+      setOrdersError('');
+    });
+    return () => unsubscribe();
   }, []);
 
   useEffect(() => {
-    if (token) {
-      fetchOrders(token);
-    }
-  }, [token, fetchOrders]);
-
-  const handleBootstrap = async (e: FormEvent) => {
-    e.preventDefault();
-    setAuthError('');
-    if (passwordInput !== confirmPasswordInput) {
-      setAuthError('দুটি পাসওয়ার্ড মেলেনি।');
+    if (!authReady || !user) {
+      setOrders([]);
+      setLoadingOrders(false);
       return;
     }
-    setAuthSubmitting(true);
-    try {
-      const res = await fetch('/api/admin/bootstrap', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          adminId: adminIdInput.trim(),
-          password: passwordInput,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setAuthError(data.error || 'সেটআপ সম্পন্ন করা যায়নি।');
-        return;
-      }
-      setToken(data.token);
-      setLoggedInAdminId(data.adminId);
-      setAuthMode('claimed');
-      setPasswordInput('');
-      setConfirmPasswordInput('');
-    } catch {
-      setAuthError('সার্ভারের সাথে সংযোগ করা যায়নি।');
-    } finally {
-      setAuthSubmitting(false);
-    }
-  };
 
-  const handleLogin = async (e: FormEvent) => {
-    e.preventDefault();
-    setAuthError('');
-    setAuthSubmitting(true);
-    try {
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          adminId: adminIdInput.trim(),
-          password: passwordInput,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setAuthError(data.error || 'লগইন ব্যর্থ হয়েছে।');
-        return;
+    setLoadingOrders(true);
+    setOrdersError('');
+    const unsubscribe = subscribeAdminOrders(
+      (list) => {
+        setOrders(list);
+        setLoadingOrders(false);
+        setDraftEdits((prev) => {
+          const next = { ...prev };
+          for (const order of list) {
+            if (!next[order.orderId]) {
+              next[order.orderId] = {
+                status: order.status,
+                courierNote: order.courierNote || '',
+              };
+            }
+          }
+          return next;
+        });
+      },
+      (errMessage) => {
+        setLoadingOrders(false);
+        setOrdersError(errMessage);
       }
-      setToken(data.token);
-      setLoggedInAdminId(data.adminId);
-      setPasswordInput('');
-    } catch {
-      setAuthError('সার্ভারের সাথে সংযোগ করা যায়নি।');
+    );
+
+    return () => unsubscribe();
+  }, [authReady, user]);
+
+  const handleGoogleSignIn = async () => {
+    setAuthError('');
+    setSigningIn(true);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      if (!message.includes('popup-closed-by-user')) {
+        setAuthError('Google সাইন-ইন সম্পন্ন করা যায়নি। পপআপ অনুমতি দিয়ে আবার চেষ্টা করুন।');
+      }
     } finally {
-      setAuthSubmitting(false);
+      setSigningIn(false);
     }
   };
 
   const handleLogout = async () => {
-    if (token) {
-      try {
-        await fetch('/api/admin/logout', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${token}` },
-        });
-      } catch {
-        // Best-effort server logout
-      }
-    }
-    setToken(null);
-    setLoggedInAdminId('');
+    await signOut(auth);
     setOrders([]);
+    setDraftEdits({});
   };
 
-  const handleSaveOrder = async (orderId: string) => {
-    if (!token) return;
-    const draft = draftEdits[orderId];
+  const handleSaveOrder = async (order: OrderRecord) => {
+    const draft = draftEdits[order.orderId];
     if (!draft) return;
 
-    setSavingOrderId(orderId);
+    const trackingKey =
+      order.trackingKey || `${order.orderId}_${normalizeBdPhone(order.customerPhone)}`;
+
+    setSavingOrderId(order.orderId);
     setOrdersError('');
     try {
-      const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          status: draft.status,
-          courierNote: draft.courierNote,
-        }),
-      });
-      const data = await res.json();
-      if (res.status === 401) {
-        setToken(null);
-        return;
-      }
-      if (!res.ok) {
-        setOrdersError(data.error || 'অর্ডার আপডেট করা যায়নি।');
-        return;
-      }
-      const updated = data.order as OrderRecord;
-      setOrders((prev) =>
-        prev.map((o) => (o.orderId === orderId ? updated : o))
+      await updateAdminOrderInFirestore(
+        order.orderId,
+        trackingKey,
+        draft.status,
+        draft.courierNote
       );
-      setSavedNoticeId(orderId);
+      setSavedNoticeId(order.orderId);
       setTimeout(() => {
-        setSavedNoticeId((current) => (current === orderId ? null : current));
+        setSavedNoticeId((current) => (current === order.orderId ? null : current));
       }, 2000);
     } catch {
-      setOrdersError('আপডেট সংরক্ষণ করা যায়নি।');
+      setOrdersError('অর্ডার আপডেট সংরক্ষণ করা যায়নি। অ্যাডমিন অনুমতি যাচাই করুন।');
     } finally {
       setSavingOrderId(null);
     }
   };
 
-  const handleDeleteOrder = async (orderId: string) => {
-    if (!token) return;
+  const handleDeleteOrder = async (order: OrderRecord) => {
+    const trackingKey =
+      order.trackingKey || `${order.orderId}_${normalizeBdPhone(order.customerPhone)}`;
+
     setOrdersError('');
     try {
-      const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.status === 401) {
-        setToken(null);
-        return;
-      }
-      if (!res.ok) {
-        const data = await res.json();
-        setOrdersError(data.error || 'অর্ডার মুছে ফেলা যায়নি।');
-        return;
-      }
-      setOrders((prev) => prev.filter((o) => o.orderId !== orderId));
+      await deleteAdminOrderInFirestore(order.orderId, trackingKey);
       setConfirmDeleteId(null);
     } catch {
       setOrdersError('অর্ডার মুছে ফেলা যায়নি।');
@@ -306,7 +203,8 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
     ]);
 
     const csvContent =
-      '\uFEFF' + [headers.map(sanitizeCsvCell).join(','), ...rows.map((r) => r.join(','))].join('\n');
+      '\uFEFF' +
+      [headers.map(sanitizeCsvCell).join(','), ...rows.map((r) => r.join(','))].join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -344,10 +242,8 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
     return { totalCount, pendingCount, deliveredCount, revenue };
   }, [orders]);
 
-  // --- Auth Screen (First-run Claim or Login) ---
-  if (!token) {
-    const isUnclaimed = authMode === 'unclaimed';
-
+  // --- Sign-In Gate ---
+  if (!user) {
     return (
       <div className="min-h-screen bg-light-surface text-light-on-surface flex flex-col">
         <header className="bg-light-surface border-b border-light-outline-variant">
@@ -376,109 +272,37 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
           <div className="w-full max-w-md rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-sm text-light-secondary">
-                Wristify BD ব্যাকএন্ড প্যানেল
+                Wristify BD অর্ডার ম্যানেজমেন্ট
               </span>
               <h1 className="font-headline text-headline-md text-light-on-surface">
-                {authMode === 'loading'
-                  ? 'যাচাই করা হচ্ছে...'
-                  : isUnclaimed
-                  ? 'অ্যাডমিন আইডি ও পাসওয়ার্ড সেটআপ'
-                  : 'অ্যাডমিন লগইন'}
+                {authReady ? 'অ্যাডমিন লগইন' : 'যাচাই করা হচ্ছে...'}
               </h1>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                {isUnclaimed
-                  ? 'প্রথমবার ব্যবহারের জন্য আপনার নিজস্ব অ্যাডমিন আইডি এবং শক্তিশালী পাসওয়ার্ড তৈরি করুন। এটি সুরক্ষিতভাবে সার্ভারে সংরক্ষিত থাকবে।'
-                  : 'সকল অর্ডার দেখা, স্ট্যাটাস আপডেট এবং কুরিয়ার ট্র্যাকিং পরিচালনার জন্য লগইন করুন।'}
+                সকল ক্লাউড অর্ডার দেখা, ডেলিভারি স্ট্যাটাস আপডেট এবং কুরিয়ার ট্র্যাকিং পরিচালনার জন্য অনুমোদিত অ্যাডমিন Google অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।
               </p>
             </div>
 
-            {authMode !== 'loading' && (
-              <form
-                onSubmit={isUnclaimed ? handleBootstrap : handleLogin}
-                className="flex flex-col gap-gutter-md"
+            {authError && (
+              <div
+                role="alert"
+                className="rounded-sm bg-light-error-container text-light-on-error-container px-gutter-md py-2.5 font-body text-body-sm"
               >
-                {authError && (
-                  <div
-                    role="alert"
-                    className="rounded-sm bg-light-error-container text-light-on-error-container px-gutter-md py-2.5 font-body text-body-sm"
-                  >
-                    {authError}
-                  </div>
-                )}
+                {authError}
+              </div>
+            )}
 
-                <div className="flex flex-col gap-gutter-xs">
-                  <label
-                    htmlFor="admin-id"
-                    className="font-label text-label-md text-light-on-surface"
-                  >
-                    অ্যাডমিন আইডি
-                  </label>
-                  <input
-                    id="admin-id"
-                    type="text"
-                    required
-                    autoComplete="username"
-                    value={adminIdInput}
-                    onChange={(e) => setAdminIdInput(e.target.value)}
-                    placeholder="যেমন: wristify_admin"
-                    className="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-gutter-xs">
-                  <label
-                    htmlFor="admin-password"
-                    className="font-label text-label-md text-light-on-surface"
-                  >
-                    পাসওয়ার্ড
-                  </label>
-                  <input
-                    id="admin-password"
-                    type="password"
-                    required
-                    minLength={isUnclaimed ? 8 : 1}
-                    autoComplete={isUnclaimed ? 'new-password' : 'current-password'}
-                    value={passwordInput}
-                    onChange={(e) => setPasswordInput(e.target.value)}
-                    placeholder={isUnclaimed ? 'কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড' : '••••••••'}
-                    className="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
-                  />
-                </div>
-
-                {isUnclaimed && (
-                  <div className="flex flex-col gap-gutter-xs">
-                    <label
-                      htmlFor="admin-password-confirm"
-                      className="font-label text-label-md text-light-on-surface"
-                    >
-                      পাসওয়ার্ড নিশ্চিত করুন
-                    </label>
-                    <input
-                      id="admin-password-confirm"
-                      type="password"
-                      required
-                      minLength={8}
-                      autoComplete="new-password"
-                      value={confirmPasswordInput}
-                      onChange={(e) => setConfirmPasswordInput(e.target.value)}
-                      placeholder="পাসওয়ার্ড পুনরায় লিখুন"
-                      className="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary"
-                    />
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={authSubmitting}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 transition-colors cursor-pointer"
-                >
-                  {authSubmitting
-                    ? 'অপেক্ষা করুন...'
-                    : isUnclaimed
-                    ? 'অ্যাডমিন অ্যাকাউন্ট তৈরি করুন'
-                    : 'লগইন করুন'}
-                </button>
-              </form>
+            {authReady && (
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                disabled={signingIn}
+                className="w-full inline-flex items-center justify-center gap-3 rounded-sm bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg hover:bg-light-primary-container disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  admin_panel_settings
+                </span>
+                <span>{signingIn ? 'সাইন-ইন হচ্ছে...' : 'Google দিয়ে অ্যাডমিন লগইন'}</span>
+              </button>
             )}
           </div>
         </main>
@@ -502,7 +326,7 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
               /
             </span>
             <span className="font-body text-body-md text-light-on-surface-variant truncate hidden sm:inline">
-              অর্ডার ম্যানেজমেন্ট ({loggedInAdminId})
+              অর্ডার ম্যানেজমেন্ট ({user.email})
             </span>
           </div>
 
@@ -557,7 +381,7 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
           </div>
         </section>
 
-        {/* Toolbar: Search, Filter, Refresh, CSV Export */}
+        {/* Toolbar: Search, Filter, CSV Export */}
         <section className="rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-sm">
             <div className="relative flex-1 max-w-md">
@@ -572,18 +396,6 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-gutter-sm">
-              <button
-                type="button"
-                onClick={() => fetchOrders(token)}
-                disabled={loadingOrders}
-                className="inline-flex items-center gap-1.5 rounded-sm border border-light-outline-variant bg-light-surface px-3 py-2 font-label text-label-md text-light-on-surface whitespace-nowrap hover:border-light-primary transition-colors cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  refresh
-                </span>
-                <span>রিফ্রেশ</span>
-              </button>
-
               <button
                 type="button"
                 onClick={handleExportCsv}
@@ -643,7 +455,7 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
           </div>
         )}
 
-        {/* Orders List / Table */}
+        {/* Orders List */}
         {loadingOrders && orders.length === 0 ? (
           <div className="rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center font-body text-body-md text-light-on-surface-variant">
             অর্ডার তালিকা লোড হচ্ছে...
@@ -657,7 +469,7 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
               কোনো অর্ডার পাওয়া যায়নি
             </p>
             <p className="font-body text-body-sm text-light-on-surface-variant max-w-md">
-              স্টোরফ্রন্ট থেকে নতুন অর্ডার এলে তা সাথে সাথে এখানে দেখা যাবে।
+              স্টোরফ্রন্ট থেকে নতুন অর্ডার এলে তা রিয়েল-টাইমে এখানে দেখা যাবে।
             </p>
             <button
               type="button"
@@ -790,7 +602,7 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
                     <div className="lg:col-span-4 flex flex-wrap items-center justify-end gap-2">
                       <button
                         type="button"
-                        onClick={() => handleSaveOrder(order.orderId)}
+                        onClick={() => handleSaveOrder(order)}
                         disabled={isSaving || !hasChanges}
                         className="inline-flex items-center justify-center rounded-sm bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-md whitespace-nowrap hover:bg-light-primary-container disabled:opacity-50 transition-colors cursor-pointer"
                       >
@@ -811,7 +623,7 @@ export function AdminDashboard({ onExit }: AdminDashboardProps) {
                       {confirmDeleteId === order.orderId ? (
                         <button
                           type="button"
-                          onClick={() => handleDeleteOrder(order.orderId)}
+                          onClick={() => handleDeleteOrder(order)}
                           className="inline-flex items-center rounded-sm bg-light-error text-light-on-error px-3 py-2 font-label text-label-sm whitespace-nowrap cursor-pointer"
                         >
                           নিশ্চিত মুছুন

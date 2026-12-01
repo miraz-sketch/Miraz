@@ -1,0 +1,257 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Hardened Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOrderId(id) {
+      return id is string && id.size() >= 10 && id.size() <= 16 && id.matches('^WBD-[0-9]{6}$');
+    }
+
+    function isValidTrackingKey(key) {
+      return key is string && key.size() >= 22 && key.size() <= 40 && key.matches('^WBD-[0-9]{6}_[0-9]{11,15}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Verified Admin Gate: Bootstrapped owner email (verified) OR /admins/{uid} document
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        request.auth.token.email == 'bctimasterclass@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidStatus(status) {
+      return status is string &&
+        status in ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled'];
+    }
+
+    function isValidDeliveryZone(zone) {
+      return zone is string && zone in ['dhaka', 'outside'];
+    }
+
+    function isValidPaymentMethod(method) {
+      return method is string && method in ['cod', 'bkash'];
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidOrder(data, orderId) {
+      return data.keys().hasAll([
+          'orderId',
+          'customerName',
+          'customerPhone',
+          'normalizedPhone',
+          'customerAddress',
+          'deliveryZone',
+          'paymentMethod',
+          'paymentTrxId',
+          'items',
+          'itemCount',
+          'subtotal',
+          'deliveryFee',
+          'grandTotal',
+          'status',
+          'courierNote',
+          'trackingKey',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderId',
+          'customerName',
+          'customerPhone',
+          'normalizedPhone',
+          'customerAddress',
+          'deliveryZone',
+          'paymentMethod',
+          'paymentTrxId',
+          'items',
+          'itemCount',
+          'subtotal',
+          'deliveryFee',
+          'grandTotal',
+          'status',
+          'courierNote',
+          'trackingKey',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidOrderId(data.orderId) &&
+        data.orderId == orderId &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100 &&
+        data.customerPhone is string && data.customerPhone.size() >= 11 && data.customerPhone.size() <= 20 &&
+        data.normalizedPhone is string && data.normalizedPhone.size() >= 11 && data.normalizedPhone.size() <= 15 &&
+        data.normalizedPhone.matches('^[0-9]{11,15}$') &&
+        data.customerAddress is string && data.customerAddress.size() <= 250 &&
+        isValidDeliveryZone(data.deliveryZone) &&
+        isValidPaymentMethod(data.paymentMethod) &&
+        data.paymentTrxId is string && data.paymentTrxId.size() <= 64 &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 10 &&
+        data.items[0] is map &&
+        data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100 &&
+        data.subtotal is int && data.subtotal >= 18500 && data.subtotal <= 5000000 &&
+        data.deliveryFee is int && (
+          (data.deliveryZone == 'dhaka' && data.deliveryFee == 0) ||
+          (data.deliveryZone == 'outside' && data.deliveryFee == 150)
+        ) &&
+        data.grandTotal is int && data.grandTotal == data.subtotal + data.deliveryFee &&
+        isValidStatus(data.status) &&
+        data.courierNote is string && data.courierNote.size() <= 200 &&
+        isValidTrackingKey(data.trackingKey) &&
+        data.trackingKey == orderId + '_' + data.normalizedPhone &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrderTracking(data, trackingKey) {
+      return data.keys().hasAll([
+          'orderId',
+          'customerFirstName',
+          'deliveryZone',
+          'paymentMethod',
+          'items',
+          'itemCount',
+          'subtotal',
+          'deliveryFee',
+          'grandTotal',
+          'status',
+          'courierNote',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderId',
+          'customerFirstName',
+          'deliveryZone',
+          'paymentMethod',
+          'items',
+          'itemCount',
+          'subtotal',
+          'deliveryFee',
+          'grandTotal',
+          'status',
+          'courierNote',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidOrderId(data.orderId) &&
+        isValidTrackingKey(trackingKey) &&
+        data.customerFirstName is string && data.customerFirstName.size() >= 1 && data.customerFirstName.size() <= 40 &&
+        isValidDeliveryZone(data.deliveryZone) &&
+        isValidPaymentMethod(data.paymentMethod) &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 10 &&
+        data.items[0] is map &&
+        data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100 &&
+        data.subtotal is int && data.subtotal >= 18500 && data.subtotal <= 5000000 &&
+        data.deliveryFee is int && (
+          (data.deliveryZone == 'dhaka' && data.deliveryFee == 0) ||
+          (data.deliveryZone == 'outside' && data.deliveryFee == 150)
+        ) &&
+        data.grandTotal is int && data.grandTotal == data.subtotal + data.deliveryFee &&
+        isValidStatus(data.status) &&
+        data.courierNote is string && data.courierNote.size() <= 200 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'createdAt']) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 120 &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection 1: /orders/{orderId} (Contains PII) ---
+    match /orders/{orderId} {
+      // Strictly Admin-only read/list for PII protection
+      allow get: if isValidOrderId(orderId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Storefront customer order creation: strict schema + pending initial state + server timestamps + atomic tracking sync
+      allow create: if isValidOrderId(orderId) &&
+        isValidOrder(incoming(), orderId) &&
+        incoming().status == 'pending' &&
+        incoming().courierNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/order_tracking/$(incoming().trackingKey));
+
+      // Admin-only status & courier note update with strict key allowlist + immutable fields
+      allow update: if isValidOrderId(orderId) &&
+        isValidOrder(incoming(), orderId) &&
+        isAdmin() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().orderId == existing().orderId &&
+        incoming().trackingKey == existing().trackingKey &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'courierNote', 'updatedAt']);
+
+      allow delete: if isValidOrderId(orderId) && isAdmin();
+    }
+
+    // --- Collection 2: /order_tracking/{trackingKey} (Non-PII Split Projection) ---
+    match /order_tracking/{trackingKey} {
+      // Customers can read ONLY by exact composite key (WBD-XXXXXX_017XXXXXXXX); list is completely blocked
+      allow get: if isValidTrackingKey(trackingKey);
+      allow list: if false;
+
+      // Created atomically in the same batch as /orders/{orderId} with exact trackingKey binding
+      allow create: if isValidTrackingKey(trackingKey) &&
+        isValidOrderTracking(incoming(), trackingKey) &&
+        incoming().status == 'pending' &&
+        incoming().courierNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.trackingKey == trackingKey;
+
+      // Admin-only update synced with /orders/{orderId}
+      allow update: if isValidTrackingKey(trackingKey) &&
+        isValidOrderTracking(incoming(), trackingKey) &&
+        isAdmin() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().orderId == existing().orderId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'courierNote', 'updatedAt']);
+
+      allow delete: if isValidTrackingKey(trackingKey) && isAdmin();
+    }
+
+    // --- Collection 3: /admins/{adminUid} ---
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isVerifiedEmail() && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email']) &&
+        isAdmin();
+      allow delete: if isValidId(adminUid) && isAdmin();
+    }
+  }
+}

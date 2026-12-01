@@ -1,10 +1,10 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { formatBDT } from '../data/watches';
 import {
-  ORDER_STATUS_META,
-  OrderRecord,
-  buildStoreWhatsAppUrl,
-} from '../types/orders';
+  type TrackingViewRecord,
+  trackOrderInFirestore,
+} from '../lib/ordersService';
+import { ORDER_STATUS_META, buildStoreWhatsAppUrl } from '../types/orders';
 import { WhatsAppIcon } from './WhatsAppButton';
 
 interface OrderTrackerModalProps {
@@ -31,7 +31,7 @@ export function OrderTrackerModal({
   const [phone, setPhone] = useState(initialPhone);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [order, setOrder] = useState<OrderRecord | null>(null);
+  const [order, setOrder] = useState<TrackingViewRecord | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -67,19 +67,14 @@ export function OrderTrackerModal({
     setOrder(null);
 
     try {
-      const params = new URLSearchParams({
-        orderId: trimmedId,
-        phone: trimmedPhone,
-      });
-      const res = await fetch(`/api/orders/track?${params.toString()}`);
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || 'অর্ডার খুঁজে পাওয়া যায়নি।');
+      const result = await trackOrderInFirestore(trimmedId, trimmedPhone);
+      if (!result) {
+        setError('এই অর্ডার আইডি ও মোবাইল নম্বরের সাথে কোনো অর্ডার পাওয়া যায়নি।');
         return;
       }
-      setOrder(data.order as OrderRecord);
+      setOrder(result);
     } catch {
-      setError('সার্ভারের সাথে সংযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।');
+      setError('অর্ডার তথ্য লোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।');
     } finally {
       setLoading(false);
     }
@@ -207,7 +202,6 @@ export function OrderTrackerModal({
                 </span>
               </div>
 
-              {/* 4-Step Progress Bar */}
               {order.status !== 'cancelled' ? (
                 <ol className="grid grid-cols-4 gap-2">
                   {TRACKING_STEPS.map((step, idx) => {
@@ -251,15 +245,17 @@ export function OrderTrackerModal({
 
               <div className="flex flex-col gap-1.5 text-body-sm border-t border-light-outline-variant pt-gutter-sm">
                 <div className="flex justify-between gap-2">
-                  <span className="text-light-on-surface-variant">গ্রাহকের নাম</span>
-                  <span className="font-semibold text-light-on-surface">{order.customerName}</span>
+                  <span className="text-light-on-surface-variant">গ্রাহক</span>
+                  <span className="font-semibold text-light-on-surface">
+                    {order.customerFirstName}
+                  </span>
                 </div>
-                {order.customerAddress && (
-                  <div className="flex justify-between gap-2">
-                    <span className="text-light-on-surface-variant">ঠিকানা</span>
-                    <span className="text-right text-light-on-surface">{order.customerAddress}</span>
-                  </div>
-                )}
+                <div className="flex justify-between gap-2">
+                  <span className="text-light-on-surface-variant">ডেলিভারি এলাকা</span>
+                  <span className="text-right text-light-on-surface">
+                    {order.deliveryZone === 'dhaka' ? 'ঢাকার ভেতরে (ফ্রি)' : 'ঢাকার বাইরে (৳১৫০)'}
+                  </span>
+                </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-light-on-surface-variant">ঘড়ির বিবরণ</span>
                   <span className="text-right text-light-on-surface">

@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { WATCH_BY_ID, formatBDT } from '../data/watches';
+import { placeOrderInFirestore } from '../lib/ordersService';
 import { OrderRecord, buildStoreWhatsAppUrl } from '../types/orders';
 import { ResilientImage } from './ResilientImage';
 import { WhatsAppIcon } from './WhatsAppButton';
@@ -69,7 +70,7 @@ export function BagDrawer({
 
     const trimmedName = customerName.trim();
     const cleanedPhone = customerPhone.replace(/[\s-]/g, '');
-    if (!trimmedName) {
+    if (trimmedName.length < 2) {
       setFormError('অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন।');
       return;
     }
@@ -82,33 +83,28 @@ export function BagDrawer({
     setSubmitting(true);
 
     try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customerName: trimmedName,
-          customerPhone: customerPhone.trim(),
-          customerAddress: customerAddress.trim(),
-          deliveryZone,
-          paymentMethod,
-          paymentTrxId: paymentMethod === 'bkash' ? paymentTrxId.trim() : '',
-          items: bag.map((item) => ({ id: item.id, qty: item.qty })),
-        }),
+      const savedOrder = await placeOrderInFirestore({
+        customerName: trimmedName,
+        customerPhone: customerPhone.trim(),
+        customerAddress: customerAddress.trim(),
+        deliveryZone,
+        paymentMethod,
+        paymentTrxId: paymentMethod === 'bkash' ? paymentTrxId.trim() : '',
+        items: bag.map((item) => ({ id: item.id, qty: item.qty })),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setFormError(data.error || 'অর্ডার জমা দেওয়া যায়নি। আবার চেষ্টা করুন।');
-        return;
-      }
 
-      setConfirmedOrder(data.order as OrderRecord);
+      setConfirmedOrder(savedOrder);
       onClearBag();
       setCustomerName('');
       setCustomerPhone('');
       setCustomerAddress('');
       setPaymentTrxId('');
-    } catch {
-      setFormError('সার্ভারের সাথে সংযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।');
+    } catch (err) {
+      const msg =
+        err instanceof Error && !err.message.startsWith('{')
+          ? err.message
+          : 'অর্ডার সংরক্ষণ করা যায়নি। অনুগ্রহ করে একটু পর আবার চেষ্টা করুন।';
+      setFormError(msg);
     } finally {
       setSubmitting(false);
     }

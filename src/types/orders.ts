@@ -28,6 +28,7 @@ export interface OrderRecord {
   grandTotal: number;
   status: OrderStatus;
   courierNote: string;
+  trackingKey?: string;
   createdAt: string;
   updatedAt: string;
 }

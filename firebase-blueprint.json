@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "A customer watch order placed on Wristify BD containing PII and fulfillment state.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^WBD-[0-9]{6}$",
+          "description": "Unique human-readable Wristify BD order identifier."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the customer."
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 20,
+          "description": "Customer mobile phone number as entered."
+        },
+        "normalizedPhone": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 15,
+          "pattern": "^[0-9]{11,15}$",
+          "description": "Normalized numeric Bangladesh phone number used for tracking key verification."
+        },
+        "customerAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 250,
+          "description": "Delivery street address."
+        },
+        "deliveryZone": {
+          "type": "string",
+          "enum": ["dhaka", "outside"],
+          "description": "Delivery zone determining courier fee."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "bkash"],
+          "description": "Selected payment method."
+        },
+        "paymentTrxId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "description": "Optional bKash or Nagad transaction reference."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1 to 10 entries) of ordered watch line items."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total number of watches ordered."
+        },
+        "subtotal": {
+          "type": "integer",
+          "description": "Subtotal price in BDT."
+        },
+        "deliveryFee": {
+          "type": "integer",
+          "description": "Delivery fee in BDT (0 or 150)."
+        },
+        "grandTotal": {
+          "type": "integer",
+          "description": "Final total in BDT (subtotal + deliveryFee)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"],
+          "description": "Order fulfillment status."
+        },
+        "courierNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "Courier consignment ID or rider note updated by admin."
+        },
+        "trackingKey": {
+          "type": "string",
+          "minLength": 22,
+          "maxLength": 40,
+          "pattern": "^WBD-[0-9]{6}_[0-9]{11,15}$",
+          "description": "Composite key linking to the non-PII order_tracking document."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was placed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest status update."
+        }
+      },
+      "required": [
+        "orderId",
+        "customerName",
+        "customerPhone",
+        "normalizedPhone",
+        "customerAddress",
+        "deliveryZone",
+        "paymentMethod",
+        "paymentTrxId",
+        "items",
+        "itemCount",
+        "subtotal",
+        "deliveryFee",
+        "grandTotal",
+        "status",
+        "courierNote",
+        "trackingKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII delivery status projection keyed by orderId_normalizedPhone for customer order tracking.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 16,
+          "pattern": "^WBD-[0-9]{6}$",
+          "description": "Order identifier."
+        },
+        "customerFirstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "First name label displayed on tracking card."
+        },
+        "deliveryZone": {
+          "type": "string",
+          "enum": ["dhaka", "outside"],
+          "description": "Delivery zone."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "bkash"],
+          "description": "Payment method."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1 to 10 entries) of ordered watch summaries."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total watch count."
+        },
+        "subtotal": {
+          "type": "integer",
+          "description": "Subtotal in BDT."
+        },
+        "deliveryFee": {
+          "type": "integer",
+          "description": "Delivery fee in BDT."
+        },
+        "grandTotal": {
+          "type": "integer",
+          "description": "Grand total in BDT."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"],
+          "description": "Current fulfillment status."
+        },
+        "courierNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200,
+          "description": "Delivery note from admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "orderId",
+        "customerFirstName",
+        "deliveryZone",
+        "paymentMethod",
+        "items",
+        "itemCount",
+        "subtotal",
+        "deliveryFee",
+        "grandTotal",
+        "status",
+        "courierNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Wristify BD administrator role entry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Verified administrator email address."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Full customer orders containing PII. Write-once creation by customers with atomic tracking sync; read/list/update/delete restricted exclusively to verified admins."
+    },
+    "/order_tracking/{trackingKey}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII delivery tracking projection keyed by orderId_normalizedPhone. Direct get allowed only with exact composite key; list completely denied; update/delete restricted to verified admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified Wristify BD admin registry. Managed exclusively by existing verified admins."
+    }
+  }
+}
