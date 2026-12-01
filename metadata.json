@@ -1,0 +1,6 @@
+{
+  "name": "Wristify BD",
+  "description": "বাংলাদেশের ক্লাসিক ও লাক্সারি হাতঘড়ির সংগ্রহ — স্যাফায়ার-ক্রিস্টাল অটোমেটিক ও ক্রোনোগ্রাফ ঘড়ি এবং সরাসরি অর্ডার।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

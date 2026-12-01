@@ -1,0 +1,650 @@
+<!DOCTYPE html><html lang="bn" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wristify BD — ক্লাসিক ও লাক্সারি ঘড়ি</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3d272a3f5a7d196d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold-accent': '#8C6D3F',
+        'success': '#1B6B47',
+        'light-primary': '#051912',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A2E26',
+        'light-on-primary-container': '#D0E8DC',
+        'light-secondary': '#76592D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDB',
+        'light-on-secondary-container': '#432C04',
+        'light-tertiary': '#25100F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#3C2422',
+        'light-on-tertiary-container': '#FFDAD6',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F7',
+        'light-on-background': '#1B1C1B',
+        'light-surface': '#FBF9F7',
+        'light-surface-dim': '#DBDAD8',
+        'light-surface-bright': '#FBF9F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F1',
+        'light-surface-container': '#EFEEEC',
+        'light-surface-container-high': '#E9E8E6',
+        'light-surface-container-highest': '#E3E2E0',
+        'light-on-surface': '#1B1C1B',
+        'light-surface-variant': '#DEE4DF',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727874',
+        'light-outline-variant': '#C2C8C3',
+        'light-inverse-surface': '#303130',
+        'light-inverse-on-surface': '#F2F0EE',
+        'light-inverse-primary': '#B5CCC0',
+        'dark-primary': '#B5CCC0',
+        'dark-on-primary': '#20342C',
+        'dark-primary-container': '#1A2E26',
+        'dark-on-primary-container': '#D0E8DC',
+        'dark-secondary': '#E7C08B',
+        'dark-on-secondary': '#432C04',
+        'dark-secondary-container': '#5C4218',
+        'dark-on-secondary-container': '#FFEEDB',
+        'dark-tertiary': '#E4BDBA',
+        'dark-on-tertiary': '#432A28',
+        'dark-tertiary-container': '#3C2422',
+        'dark-on-tertiary-container': '#FFDAD6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121413',
+        'dark-on-background': '#E3E2E0',
+        'dark-surface': '#121413',
+        'dark-surface-dim': '#121413',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0D0E0E',
+        'dark-surface-container-low': '#1B1C1B',
+        'dark-surface-container': '#1F201F',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343534',
+        'dark-on-surface': '#E3E2E0',
+        'dark-surface-variant': '#424845',
+        'dark-on-surface-variant': '#C2C8C3',
+        'dark-outline': '#8C928E',
+        'dark-outline-variant': '#424845',
+        'dark-inverse-surface': '#E3E2E0',
+        'dark-inverse-on-surface': '#303130',
+        'dark-inverse-primary': '#4E6359',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Hind Siliguri"', 'sans-serif'],
+        'headline': ['"Hind Siliguri"', 'sans-serif'],
+        'title': ['"Hind Siliguri"', 'sans-serif'],
+        'body': ['"Hind Siliguri"', 'sans-serif'],
+        'label': ['"Hind Siliguri"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+
+  <div class="min-h-screen flex flex-col">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent rounded-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">watch</span>
+          <span class="font-headline text-title-lg tracking-tight" data-design-text-token="title-lg">Wristify BD</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#collection" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">কালেকশন</a>
+          <a href="#craftsmanship" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">কারুকার্য</a>
+          <a href="#warranty" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">ওয়ারেন্টি</a>
+          <a href="#showroom" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">শোরুম</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-bag-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="শপিং ব্যাগ খুলুন" class="inline-flex items-center justify-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-gold-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md">ব্যাগ</span>
+            <span id="bag-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">1</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="py-section-md lg:py-section-lg border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-sm bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-1 font-label text-label-sm">
+                <span data-design-text-token="label-sm">ঢাকা হেরিটেজ এডিশন ২০২৬</span>
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              সময়ের আভিজাত্য, বাংলাদেশের প্রতিটি হাতের জন্য।
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Wristify BD-এর সংগ্রহে থাকা স্যাফায়ার-ক্রিস্টাল অটোমেটিক ও ক্রোনোগ্রাফ ঘড়ি—ঢাকা আতেলিয়ারে নিখুঁতভাবে পরীক্ষিত এবং সারা দেশে ক্যাশ অন ডেলিভারি সুবিধা।
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#collection" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">কালেকশন দেখুন</span>
+              </a>
+
+              <button type="button" onclick="addWatchToBag(&#39;dhaka-emerald&#39;)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:border-gold-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-lg">ফ্ল্যাগশিপ অর্ডার — ৳২২,৯০০</span>
+              </button>
+            </div>
+
+            <dl class="grid grid-cols-3 gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-mono text-mono-sm text-light-on-surface-variant">ক্রিস্টাল</dt>
+                <dd class="font-title text-title-md text-light-on-surface">ডোমড স্যাফায়ার</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-mono text-mono-sm text-light-on-surface-variant">ওয়ারেন্টি</dt>
+                <dd class="font-title text-title-md text-light-on-surface">২ বছরের অফিশিয়াল</dd>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <dt class="font-mono text-mono-sm text-light-on-surface-variant">ডেলিভারি</dt>
+                <dd class="font-title text-title-md text-light-on-surface">ঢাকায় সেম-ডে</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-md overflow-hidden bg-light-surface-container-low border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPYv8-OkUAs8Vfpq0U1xS07wcXbeXSuonGcDXPXqgI8E2pULMgaz_CVEw7w7f3IReQ001UgvE71i1Lur3s-swAtD9vGNgtuDvB-EFbC6AykWn0WDi4Advz5P8wjnRrWjMxwvocTRjClMTbs7BPZSmP4zH1Rl9so3qztI-c-Tz73drOuF6-KAshp7PP3jJ4haU2weDdAeazZqb6x045rqRxUY0Jn4eq3565s7b_GFzUXKwzWx8" alt="Wristify BD ঢাকা এমারেল্ড অটোমেটিক হাতঘড়ি" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="2d033042fe756095===../../images/hero_watch.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Collection Section -->
+      <section id="collection" class="py-section-md lg:py-section-lg bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs max-w-prose">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                সিগনেচার কালেকশন
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                ৬৪টি জেলায় দ্রুত ডেলিভারির জন্য প্রস্তুত সীমিত সংস্করণের মেকানিক্যাল ও ক্রোনোগ্রাফ ঘড়ি।
+              </p>
+            </div>
+
+            <!-- Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="মুভমেন্ট অনুযায়ী ঘড়ি ফিল্টার করুন">
+              <button type="button" data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">সব ঘড়ি</span>
+              </button>
+              <button type="button" data-filter="automatic" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-on-surface">
+                <span data-design-text-token="label-md">অটোমেটিক</span>
+              </button>
+              <button type="button" data-filter="chronograph" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-on-surface">
+                <span data-design-text-token="label-md">ক্রোনোগ্রাফ</span>
+              </button>
+              <button type="button" data-filter="dress" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-on-surface">
+                <span data-design-text-token="label-md">ড্রেস</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Watch Product Grid (3 Products) -->
+          <div id="watch-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Watch 1 -->
+            <article data-category="chronograph" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="watch-card h-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-gold-accent">
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOD8_93ZJs4XnOwN-chNNTLW5YGNJlV1lB1siFwXbwTdY1MZ0u5c13YhKDo5HGTKqzhJ27J4fAokbMbPPb-Mx1JLRvLKIAP4rl66Ywt_nGa-IR24bSwgq_6oBqOKnMNxskHsta7ZVoO6w1WezaFxtgr-o0Vmj90crYTRvGdPsAHvYHJoWXYZ5kvnLGPS-4niYZ0Mke2htiHeCniGNKZsBPAcIsdCybxU1PJL0xgqE6Nra7TA2HZrCdJO9k6P4" alt="পদ্মা হেরিটেজ ক্রোনোগ্রাফ ঘড়ি" class="w-full h-full object-cover" data-stitch-original-src="97fda3b73368176e===../../images/watch_padma_chrono.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">ক্রোনোগ্রাফ • ৪০ মিমি</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">পদ্মা হেরিটেজ ক্রোনো</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">স্যাফায়ার ক্রিস্টাল, ৩১৬এল স্টিল, ইতালিয়ান লেদার স্ট্র্যাপ</p>
+                </header>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">৳১৮,৫০০</span>
+                  <button type="button" onclick="addWatchToBag(&#39;padma-chrono&#39;)" data-component-id="button-primary-sm" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-sm bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                    <span data-design-text-token="label-md">ব্যাগে যোগ করুন</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Watch 2 -->
+            <article data-category="automatic dress" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="watch-card h-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-gold-accent">
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdY-pU8Vzg7-w0VkOaVHyeR2IwJy8tsSyiZ_aWvoiVwqOhE7zS1ryISSDALqbeHdN1uB0lhMv5ye83b-arGueK57uXn6_phDTF2P1N3Md-R8-NLLehHDGRJYoqpdtpgfLM8AnD87gB10e0wKF_ARZiRt_vOLMwKuOR9pVtHq_SoHEvZ4aSNMlq_DCb6rOrZ3-RLyYinCrt14ixsrWCuoDEZ5X1UIqvM6iyz7fQ1DI0dFVOanp1k_vEcBM86i8t" alt="ঢাকা এমারেল্ড অটোমেটিক ড্রেস ঘড়ি" class="w-full h-full object-cover" data-stitch-original-src="2ebf1cdd5ae966e0===../../images/watch_dhaka_emerald.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">অটোমেটিক • ৩৮ মিমি</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ঢাকা এমারেল্ড অটোমেটিক</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">মিয়োটা ৯০১৫ ক্যালিবার, গোল্ড ইন্ডেক্স, এক্সিবিশন কেসব্যাক</p>
+                </header>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">৳২২,৯০০</span>
+                  <button type="button" onclick="addWatchToBag(&#39;dhaka-emerald&#39;)" data-component-id="button-primary-sm" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-sm bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                    <span data-design-text-token="label-md">ব্যাগে যোগ করুন</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Watch 3 -->
+            <article data-category="automatic" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="watch-card h-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-gold-accent">
+              <div class="aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDugN0Z3zyvao5x8F-xJSezCYR2YxvT3o5k_dTrDUXGl4eOO2AA-1y1JvikBk1cW23OjYyen8EyQOfouXtSNi9HDTtjL612m7Phwv3Oc8qrZvUrWK65kPqz8Qzw6cAmSG-B_Cbo53oGYV0y7OX66CW134mOStRM2FAkXgldm9X9kH_2piWc_pLXpydcB271ORSANdiIadyKXVw27FNDOaf_HUHbFFJmkL9EETlMSnmfYic83TmuuIbTj0Gxn7gRn4k" alt="সুন্দরবন মেরিনার ২০০এম ডাইভার ঘড়ি" class="w-full h-full object-cover" data-stitch-original-src="a124fda5dd30ea4c===../../images/watch_sundarban_diver.jpg">
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">অটোমেটিক • ৪১ মিমি</span>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">সুন্দরবন মেরিনার ২০০এম</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">সিরামিক বেজেল, ২০ এটিএম ওয়াটার রেজিস্ট্যান্স, সলিড স্টিল</p>
+                </header>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                  <span class="font-title text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">৳২৬,৪০০</span>
+                  <button type="button" onclick="addWatchToBag(&#39;sundarban-diver&#39;)" data-component-id="button-primary-sm" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-sm bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                    <span data-design-text-token="label-md">ব্যাগে যোগ করুন</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Craftsmanship & Atelier Section -->
+      <section id="craftsmanship" class="py-section-md lg:py-section-lg border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-md overflow-hidden bg-light-surface-container-low border border-light-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuzDAu8BMwYf0S-BLA8XI_H9VQI-PA1hmlTeyHHDVJ9KzRrDBny6qNXq8LV4FyTTQNa4IZG-F64seJsENK21nZY93cfRDr4NsEHEY2AeC9uC4HjvU0fwaVQWLl9pI8SwYY2OUuETN1PY5j6o82ra_XFqgzSm9zRzWQmlQCGdajkKp2txOojDN78Yep7gQn9-xWfBIHDFtTwGlwf672CVsYpSaEWQhT_dhBmdWDkUiVxX5rxke3aAFvxIp7oS9U" alt="Wristify BD ঢাকা ওয়ার্কবেঞ্চে ওয়াচমেকার ঘড়ির মুভমেন্ট পরীক্ষা করছেন" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="e472ae9c27b2fe59===../../images/watch_craft_atelier.jpg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-secondary">ঢাকা হরোলজিক্যাল আতেলিয়ার</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                হাতে পৌঁছানোর আগেই প্রতিটি ঘড়ি নিখুঁতভাবে পরীক্ষিত ও রেগুলেটেড।
+              </h2>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Wristify BD-এর প্রতিটি ঘড়ি আমাদের ঢাকার নিজস্ব ওয়াচমেকার দ্বারা সিরিয়াল নম্বরসহ পরীক্ষা করা হয়। দীর্ঘস্থায়ী ব্যবহারের জন্য আমরা স্যাফায়ার গ্লাসের সাথে বিশ্বস্ত জাপানিজ ও সুইস মুভমেন্ট যুক্ত করেছি।
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="rounded-DEFAULT bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface">৩১৬এল সার্জিক্যাল স্টিল</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">ঢাকার আর্দ্র আবহাওয়ায় মরিচা-প্রতিরোধী ও টেকসই কেস।</p>
+              </div>
+              <div class="rounded-DEFAULT bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface">৪৮ ঘণ্টার অ্যাকিউরেসি চেক</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">ডিসপ্যাচের আগে প্রতিটি মেকানিক্যাল ক্যালিবার তিনটি পজিশনে সময় পরীক্ষা করা হয়।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Warranty & Delivery Assurance -->
+      <section id="warranty" class="py-section-md bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">local_shipping</span>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">ঢাকায় সেম-ডে ডেলিভারি</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ঢাকার ভেতরে ফ্রি কুরিয়ার; ৪৮ ঘণ্টায় সারা দেশে ক্যাশ অন ডেলিভারি।</p>
+            </header>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">verified_user</span>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">২ বছরের মুভমেন্ট ওয়ারেন্টি</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">আমাদের বনানী সার্ভিস লাউঞ্জে সম্পূর্ণ মেকানিক্যাল ও ব্যাটারি কভারেজ।</p>
+            </header>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">sync_alt</span>
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">৭ দিনের সহজ এক্সচেঞ্জ</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ডেলিভারির সময় দেখে নেওয়ার সুবিধা ও ৭ দিনের মধ্যে সহজে মডেল পরিবর্তনের সুযোগ।</p>
+            </header>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="showroom" class="bg-light-primary text-light-on-primary py-section-md">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">watch</span>
+            <span class="font-headline text-title-lg">Wristify BD</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-primary-container max-w-xs">
+            বাংলাদেশের আভিজাত্যপূর্ণ ক্লাসিক ও লাক্সারি ঘড়ির নির্ভরযোগ্য ঠিকানা। আসল কারুকার্য ও স্বচ্ছ মূল্য।
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-primary">বনানী শোরুম</h3>
+          <p class="font-body text-body-sm text-light-on-primary-container">রোড ১১, ব্লক এফ, বনানী, ঢাকা ১২১৩</p>
+          <p class="font-body text-body-sm text-light-on-primary-container">প্রতিদিন খোলা: সকাল ১১টা – রাত ৯টা</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-md text-light-on-primary">সরাসরি যোগাযোগ</h3>
+          <p class="font-mono text-mono-sm text-light-on-primary-container">+880 1711-004820</p>
+          <p class="font-body text-body-sm text-light-on-primary-container">orders@wristifybd.com</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Shopping Bag & Direct Order Drawer -->
+  <div id="bag-overlay" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title">
+    <div id="bag-backdrop" class="fixed inset-0 bg-light-on-surface opacity-40"></div>
+
+    <aside class="fixed inset-y-0 right-0 w-full max-w-md bg-light-surface-container-lowest border-l border-light-outline-variant shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">shopping_bag</span>
+          <h2 id="bag-drawer-title" class="font-headline text-title-lg text-light-on-surface">আপনার ওয়াচ ব্যাগ</h2>
+        </div>
+        <button id="close-bag-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="ব্যাগ বন্ধ করুন" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="bag-content" class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Cart Items -->
+        <div id="bag-items" class="flex flex-col gap-gutter-md"></div>
+
+        <!-- Direct Order Form -->
+        <form id="direct-order-form" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+          <h3 class="font-title text-title-md text-light-on-surface">সরাসরি অর্ডারের তথ্য</h3>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="customer-name" class="font-label text-label-md text-light-on-surface">আপনার পূর্ণ নাম</label>
+            <input id="customer-name" type="text" required placeholder="তানভীর আহমেদ" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="customer-phone" class="font-label text-label-md text-light-on-surface">মোবাইল নম্বর</label>
+            <input id="customer-phone" type="tel" required placeholder="017XX-XXXXXX" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="delivery-zone" class="font-label text-label-md text-light-on-surface">ডেলিভারি এলাকা</label>
+              <select id="delivery-zone" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="dhaka">ঢাকার ভেতরে (ফ্রি)</option>
+                <option value="outside">ঢাকার বাইরে (৳১৫০)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="payment-method" class="font-label text-label-md text-light-on-surface">পেমেন্ট মাধ্যম</label>
+              <select id="payment-method" class="rounded-sm border border-light-outline-variant bg-light-surface px-gutter-sm py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="cod">ক্যাশ অন ডেলিভারি</option>
+                <option value="bkash">বিকাশ / নগদ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface-variant">সর্বমোট মূল্য</span>
+            <span id="bag-total" class="font-title text-title-lg text-light-primary tabular-nums">৳22,900</span>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-sm bg-light-primary text-light-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">অর্ডার নিশ্চিত করুন</span>
+          </button>
+        </form>
+
+        <!-- Order Confirmation State -->
+        <div id="order-success" class="hidden rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">check_circle</span>
+          <h3 class="font-title text-title-md text-light-on-surface">অর্ডার কনফার্ম হয়েছে!</h3>
+          <p id="order-summary-text" class="font-body text-body-md text-light-on-surface-variant"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script data-stitch-original-script="97fda3b73368176e===../../images/watch_padma_chrono.jpg|||2ebf1cdd5ae966e0===../../images/watch_dhaka_emerald.jpg|||a124fda5dd30ea4c===../../images/watch_sundarban_diver.jpg">
+    const WATCH_CATALOG = {
+      'padma-chrono': {
+        id: 'padma-chrono',
+        name: 'পদ্মা হেরিটেজ ক্রোনো',
+        spec: 'ক্রোনোগ্রাফ • ৪০ মিমি',
+        price: 18500,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDOD8_93ZJs4XnOwN-chNNTLW5YGNJlV1lB1siFwXbwTdY1MZ0u5c13YhKDo5HGTKqzhJ27J4fAokbMbPPb-Mx1JLRvLKIAP4rl66Ywt_nGa-IR24bSwgq_6oBqOKnMNxskHsta7ZVoO6w1WezaFxtgr-o0Vmj90crYTRvGdPsAHvYHJoWXYZ5kvnLGPS-4niYZ0Mke2htiHeCniGNKZsBPAcIsdCybxU1PJL0xgqE6Nra7TA2HZrCdJO9k6P4'
+      },
+      'dhaka-emerald': {
+        id: 'dhaka-emerald',
+        name: 'ঢাকা এমারেল্ড অটোমেটিক',
+        spec: 'অটোমেটিক • ৩৮ মিমি',
+        price: 22900,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrAdY-pU8Vzg7-w0VkOaVHyeR2IwJy8tsSyiZ_aWvoiVwqOhE7zS1ryISSDALqbeHdN1uB0lhMv5ye83b-arGueK57uXn6_phDTF2P1N3Md-R8-NLLehHDGRJYoqpdtpgfLM8AnD87gB10e0wKF_ARZiRt_vOLMwKuOR9pVtHq_SoHEvZ4aSNMlq_DCb6rOrZ3-RLyYinCrt14ixsrWCuoDEZ5X1UIqvM6iyz7fQ1DI0dFVOanp1k_vEcBM86i8t'
+      },
+      'sundarban-diver': {
+        id: 'sundarban-diver',
+        name: 'সুন্দরবন মেরিনার ২০০এম',
+        spec: 'অটোমেটিক • ৪১ মিমি',
+        price: 26400,
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrDugN0Z3zyvao5x8F-xJSezCYR2YxvT3o5k_dTrDUXGl4eOO2AA-1y1JvikBk1cW23OjYyen8EyQOfouXtSNi9HDTtjL612m7Phwv3Oc8qrZvUrWK65kPqz8Qzw6cAmSG-B_Cbo53oGYV0y7OX66CW134mOStRM2FAkXgldm9X9kH_2piWc_pLXpydcB271ORSANdiIadyKXVw27FNDOaf_HUHbFFJmkL9EETlMSnmfYic83TmuuIbTj0Gxn7gRn4k'
+      }
+    };
+
+    let bag = [{ id: 'dhaka-emerald', qty: 1 }];
+
+    function formatBDT(amount) {
+      return '৳' + amount.toLocaleString('en-US');
+    }
+
+    function renderBag() {
+      const itemsEl = document.getElementById('bag-items');
+      const badgeEl = document.getElementById('bag-count-badge');
+      const totalEl = document.getElementById('bag-total');
+      const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+
+      badgeEl.querySelector('span').textContent = totalQty;
+      badgeEl.classList.toggle('hidden', totalQty === 0);
+
+      if (bag.length === 0) {
+        itemsEl.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant">আপনার ব্যাগ খালি। কালেকশন থেকে একটি ঘড়ি নির্বাচন করুন।</p>';
+        totalEl.textContent = '৳0';
+        return;
+      }
+
+      let subtotal = 0;
+      itemsEl.innerHTML = bag.map(item => {
+        const watch = WATCH_CATALOG[item.id];
+        subtotal += watch.price * item.qty;
+        return `
+          <div class="flex items-center gap-gutter-md rounded-DEFAULT border border-light-outline-variant p-gutter-sm bg-light-surface">
+            <img src="${watch.image}" alt="${watch.name}" class="w-16 h-16 rounded-sm object-cover bg-light-surface-container-low">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-label-lg text-light-on-surface truncate">${watch.name}</p>
+              <p class="font-mono text-mono-sm text-light-secondary tabular-nums">${formatBDT(watch.price)}</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" onclick="updateQty('${watch.id}', -1)" aria-label="সংখ্যা কমান" class="w-7 h-7 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">−</button>
+              <span class="w-6 text-center font-label text-label-md tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateQty('${watch.id}', 1)" aria-label="সংখ্যা বাড়ান" class="w-7 h-7 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const deliveryFee = document.getElementById('delivery-zone').value === 'outside' ? 150 : 0;
+      totalEl.textContent = formatBDT(subtotal + deliveryFee);
+    }
+
+    function openBag() {
+      document.getElementById('bag-overlay').classList.remove('hidden');
+      document.getElementById('order-success').classList.add('hidden');
+      document.getElementById('direct-order-form').classList.remove('hidden');
+      renderBag();
+    }
+
+    function closeBag() {
+      document.getElementById('bag-overlay').classList.add('hidden');
+    }
+
+    function addWatchToBag(id) {
+      const existing = bag.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ id, qty: 1 });
+      }
+      openBag();
+    }
+
+    function updateQty(id, delta) {
+      const item = bag.find(entry => entry.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        bag = bag.filter(entry => entry.id !== id);
+      }
+      renderBag();
+    }
+
+    document.getElementById('open-bag-btn').addEventListener('click', openBag);
+    document.getElementById('close-bag-btn').addEventListener('click', closeBag);
+    document.getElementById('bag-backdrop').addEventListener('click', closeBag);
+    document.getElementById('delivery-zone').addEventListener('change', renderBag);
+
+    document.getElementById('direct-order-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (bag.length === 0) return;
+      const name = document.getElementById('customer-name').value.trim();
+      const total = document.getElementById('bag-total').textContent;
+      document.getElementById('direct-order-form').classList.add('hidden');
+      document.getElementById('order-success').classList.remove('hidden');
+      document.getElementById('order-summary-text').textContent =
+        `ধন্যবাদ, ${name}। আপনার Wristify BD অর্ডার (${total}) নিশ্চিত হয়েছে। আমাদের ঢাকা কুরিয়ার টিম শীঘ্রই কল করবে।`;
+      bag = [];
+      renderBag();
+    });
+
+    // Category filter chips
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+          const active = btn === chip;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'filter-chip inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change'
+            : 'filter-chip inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-light-primary hover:text-light-on-surface';
+        });
+
+        document.querySelectorAll('.watch-card').forEach(card => {
+          const categories = card.getAttribute('data-category').split(' ');
+          const show = filter === 'all' || categories.includes(filter);
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    renderBag();
+  </script>
+
+
+</body></html>
